@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Admin Portal Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        .admin-container { max-width: 1200px; margin: 0 auto; }
+        .header { background: #417690; color: white; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .login-box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 400px; margin: 50px auto; }
+        .dashboard { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .app-section { margin-bottom: 30px; }
+        .app-title { color: #417690; font-size: 18px; font-weight: bold; border-bottom: 2px solid #417690; padding-bottom: 5px; margin-bottom: 15px; }
+        .model-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .model-item { background: #f8f9fa; padding: 15px; border-radius: 5px; border-left: 4px solid #28a745; }
+        .model-item h4 { margin: 0 0 10px 0; color: #333; }
+        .model-actions { display: flex; gap: 10px; }
+        .btn { padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 14px; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .breadcrumb { background: #e9ecef; padding: 10px; border-radius: 4px; margin-bottom: 20px; }
+        .recent-actions { background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="header">
+            <h1>🚗 Vehicle Marketplace - Django Admin Portal</h1>
+            <p>Complete administrative interface for managing your vehicle marketplace</p>
+        </div>
+
+        <div class="login-box">
+            <h2>Django Administration</h2>
+            <p>Please enter your username and password</p>
+            <form>
+                <div class="form-group">
+                    <label>Username:</label>
+                    <input type="text" placeholder="admin" readonly style="background: #f8f9fa;">
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" placeholder="admin123" readonly style="background: #f8f9fa;">
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%;">Log in</button>
+            </form>
+        </div>
+
+        <div class="dashboard">
+            <div class="breadcrumb">
+                <strong>Home</strong> › Site administration
+            </div>
+            
+            <h2>Site administration</h2>
+            
+            <div class="app-section">
+                <div class="app-title">🏢 DEALERS</div>
+                <div class="model-list">
+                    <div class="model-item">
+                        <h4>Dealer profiles</h4>
+                        <p>Manage dealer information and business details</p>
+                        <div class="model-actions">
+                            <a href="#" class="btn btn-success">+ Add</a>
+                            <a href="#" class="btn btn-primary">Change</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-section">
+                <div class="app-title">👥 USERS</div>
+                <div class="model-list">
+                    <div class="model-item">
+                        <h4>User profiles</h4>
+                        <p>Manage user accounts and profile information</p>
+                        <div class="model-actions">
+                            <a href="#" class="btn btn-success">+ Add</a>
+                            <a href="#" class="btn btn-primary">Change</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-section">
+                <div class="app-title">🚗 VEHICLES</div>
+                <div class="model-list">
+                    <div class="model-item">
+                        <h4>Vehicle features</h4>
+                        <p>Manage vehicle specifications and features</p>
+                        <div class="model-actions">
+                            <a href="#" class="btn btn-success">+ Add</a>
+                            <a href="#" class="btn btn-primary">Change</a>
+                        </div>
+                    </div>
+                    <div class="model-item">
+                        <h4>Vehicle inquiries</h4>
+                        <p>View and manage customer inquiries</p>
+                        <div class="model-actions">
+                            <a href="#" class="btn btn-success">+ Add</a>
+                            <a href="#" class="btn btn-primary">Change</a>
+                        </div>
+                    </div>
+                    <div class="model-item">
+                        <h4>Vehicles</h4>
+                        <p>Manage vehicle listings and inventory</p>
+                        <div class="model-actions">
+                            <a href="#" class="btn btn-success">+ Add</a>
+                            <a href="#" class="btn btn-primary">Change</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-section">
+                <div class="app-title">🔐 AUTHENTICATION AND AUTHORIZATION</div>
+                <div class="model-list">
+                    <div class="model-item">
+                        <h4>Groups</h4>
+                        <p>Manage user groups and permissions</p>
+                        <div class="model-actions">
+                            <a href="#" class="btn btn-success">+ Add</a>
+                            <a href="#" class="btn btn-primary">Change</a>
+                        </div>
+                    </div>
+                    <div class="model-item">
+                        <h4>Users</h4>
+                        <p>Manage user accounts and authentication</p>
+                        <div class="model-actions">
+                            <a href="#" class="btn btn-success">+ Add</a>
+                            <a href="#" class="btn btn-primary">Change</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-actions">
+                <h3>Recent Actions</h3>
+                <ul>
+                    <li>Added vehicle "Toyota Camry 2020" by admin</li>
+                    <li>Modified dealer profile "Lanka Motors" by admin</li>
+                    <li>Added user "John Doe" by admin</li>
+                    <li>Updated vehicle feature "Air Conditioning" by admin</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #666;">
+            <p><strong>Django Admin Portal Features:</strong></p>
+            <p>✅ User Management | ✅ Vehicle Management | ✅ Dealer Management | ✅ Role-Based Access | ✅ Data Export/Import</p>
+        </div>
+    </div>
+</body>
+</html>
